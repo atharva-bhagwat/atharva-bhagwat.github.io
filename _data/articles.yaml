@@ -20,7 +20,7 @@
   description: "Deep dive into 10x Xenium"
   month: "May"
   year: 2025
-  url: https://atharva-bhagwat.github.io/articles/10x-xenium
+  url: https://atharvabhagwat.dev/articles/10x-xenium
   image: /images/featured/xenium_overview.png
   feature-title: "Overview of 10x Xenium Data Analysis"
   feature-description: Deep dive into 10x Xenium
@@ -34,7 +34,7 @@
   description: ""
   month: "December"
   year: 2022
-  url: https://atharva-bhagwat.github.io/articles/relation-networks
+  url: https://atharvabhagwat.dev/articles/relation-networks
   image: /images/featured/relation_networks.jpg
   feature-title: "Relation Networks"
   feature-description: ""
@@ -48,7 +48,7 @@
   description: ""
   month: "December"
   year: 2022
-  url: https://atharva-bhagwat.github.io/articles/school-shootings
+  url: https://atharvabhagwat.dev/articles/school-shootings
   image: /images/featured/school_shootings.png
   feature-title: "School Shootings in the US"
   feature-description: ""

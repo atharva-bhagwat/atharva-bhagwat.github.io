@@ -1,6 +1,6 @@
 title: Atharva Bhagwat
 tagline: Research Scientist at Apple
-url: https://atharva-bhagwat.github.io
+url: https://atharvabhagwat.dev
 baseurl: ""
 # gems: [jekyll-paginate]
 # paginate: 5
@@ -15,7 +15,7 @@ sass:
 
 author:
   name: Atharva Bhagwat
-  url: https://atharva-bhagwat.github.io
+  url: https://atharvabhagwat.dev
   email: atharva.bhagwat42@gmail.com
 
 markdown: kramdown
