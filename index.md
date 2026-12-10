@@ -37,10 +37,10 @@ title: Home
 
     <div style="font-size: 1rem">
         <div>
-        I am a PhD student in the <b><span class="cv-vis">Cell Molecular and Systems Biology (CMSB) Program at the University of Pittsburgh</span></b> with interests in computational biology, genomics, and machine learning. Previously, I was a Research Assistant in the <b><span class="cv-ai">Tsankov Lab at the Icahn School of Medicine at Mount Sinai</span></b>, where I studied lung aging and cellular senescence using 10x Genomics Xenium spatial transcriptomics.
+        I am a PhD student in the <b><span class="cv-vis">Cell Molecular and Systems Biology (CMSB) Program at the University of Pittsburgh</span></b>, in the labs of <a href="https://jishnulab.org">Jishnu Das, PhD</a> and <a href="https://zhanglab.pitt.edu">Lianghui Zhang, PhD, MD</a>.
         </div>
         <div>
-        Before transitioning to academic research, I worked as a Machine Learning Engineer, developing anomaly detection and automation solutions for the textile industry.
+        <b>Research interests.</b> I am interested in computational systems biology with a focus on developing computational methods for spatial transcriptomics and single-cell data to study cellular dynamics and changes in tissue microenvironments with disease. My long-term goal is to build interpretable, data-driven methods that reveal how immune and tissue-level processes drive disease and point toward new therapeutic targets.
         </div>
     </div>
 </div>

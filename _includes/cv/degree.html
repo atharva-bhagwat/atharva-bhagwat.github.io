@@ -3,76 +3,84 @@
 <div><a href="{{ degree.institution-url }}">{{ degree.institution }}</a>, {{ degree.location }}</div>
 
 {% if degree.thesis %}
-  <div class="cv-description">
-    Thesis: <a href="{{ degree.thesis-link }}"><i>{{ degree.thesis }}</i></a>
-  </div>
+<div class="cv-description">
+  Thesis: <a href="{{ degree.thesis-link }}"><i>{{ degree.thesis }}</i></a>
+</div>
+{% endif %}
+
+{% if degree.advisors %}
+<div class="cv-description">
+  Advisors:
+  {% for advisor in degree.advisors %}{% if advisor.url %}<a href="{{ advisor.url }}">{{ advisor.name }}</a>{% else %}{{
+  advisor.name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+</div>
 {% endif %}
 
 {% if degree.advisor or degree.co-advisor %}
-  <div class="cv-description">
-    {% if degree.advisor %}
-      Advisor: {% include person.html person=degree.advisor %}
-    {% endif %}
-    {% if degree.co-advisor %}
-      {% if degree.advisor %}, {% endif %}
-      Co-advisor: {% include person.html person=degree.co-advisor %}
-    {% endif %}
-  </div>
+<div class="cv-description">
+  {% if degree.advisor %}
+  Advisor: {% include person.html person=degree.advisor %}
+  {% endif %}
+  {% if degree.co-advisor %}
+  {% if degree.advisor %}, {% endif %}
+  Co-advisor: {% include person.html person=degree.co-advisor %}
+  {% endif %}
+</div>
 {% endif %}
 
 {% if degree.committee %}
-  <div class="cv-description">
-    Committee:
-    {% for person in degree.committee %}
-      {% include person.html person=person %}
-      {% unless forloop.last %}, {% endunless %}
-    {% endfor %}
-  </div>
+<div class="cv-description">
+  Committee:
+  {% for person in degree.committee %}
+  {% include person.html person=person %}
+  {% unless forloop.last %}, {% endunless %}
+  {% endfor %}
+</div>
 {% endif %}
 
 {% if degree.description %}
-  <div class="cv-description">
-    {% for item in degree.description %}
-      {{ item }}
-    {% endfor %}
-  </div>
+<div class="cv-description">
+  {% for item in degree.description %}
+  {{ item }}
+  {% endfor %}
+</div>
 {% endif %}
 
 {% if degree.awards %}
-  {% for award in degree.awards %}
-    <span class="cv-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ award }}</span>
-  {% endfor %}
+{% for award in degree.awards %}
+<span class="cv-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ award }}</span>
+{% endfor %}
 {% endif %}
 
 <div class="pub-misc">
   {% if degree.thesis-link %}
-    <a href="{{ degree.thesis-link }}">
-      <i class="fas fa-link" aria-hidden="true"></i> Thesis Project Page
-    </a>
+  <a href="{{ degree.thesis-link }}">
+    <i class="fas fa-link" aria-hidden="true"></i> Thesis Project Page
+  </a>
   {% endif %}
-  
+
   {% if degree.thesis-pdf %}
-    <a href="{{ degree.thesis-pdf }}">
-      <i class="fas fa-file-pdf" aria-hidden="true"></i> Thesis
-    </a>
+  <a href="{{ degree.thesis-pdf }}">
+    <i class="fas fa-file-pdf" aria-hidden="true"></i> Thesis
+  </a>
   {% endif %}
 
   {% if degree.slides-pdf %}
-    <a href="{{ degree.slides-pdf }}">
-        <i class="fas fa-file-pdf" aria-hidden="true"></i> Slides
-    </a>
+  <a href="{{ degree.slides-pdf }}">
+    <i class="fas fa-file-pdf" aria-hidden="true"></i> Slides
+  </a>
   {% endif %}
 
   {% if degree.thesis-video %}
-    <a href="{{ degree.thesis-video }}">
-      <i class="fas fa-video" aria-hidden="true"></i> Thesis Recording
-    </a>
+  <a href="{{ degree.thesis-video }}">
+    <i class="fas fa-video" aria-hidden="true"></i> Thesis Recording
+  </a>
   {% endif %}
 
   {% if degree.seminar-pdf %}
-    <a href="{{ degree.seminar-pdf }}">
-      <i class="fas fa-file-pdf" aria-hidden="true"></i> Seminar
-    </a>
+  <a href="{{ degree.seminar-pdf }}">
+    <i class="fas fa-file-pdf" aria-hidden="true"></i> Seminar
+  </a>
   {% endif %}
 </div>
 

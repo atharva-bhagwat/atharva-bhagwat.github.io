@@ -4,6 +4,11 @@
   years: "Aug. 2026 —"
   years-extra: "Present"
   institution-url: https://www.cellbiology.pitt.edu/cmsb
+  advisors:
+    - name: "Jishnu Das, PhD"
+      url: https://jishnulab.org
+    - name: "Lianghui Zhang, PhD, MD"
+      url: https://zhanglab.pitt.edu
 
 - degree: "M.S. in Computational Science"
   institution: New York University

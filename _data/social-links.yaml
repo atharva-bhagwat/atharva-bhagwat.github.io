@@ -37,17 +37,11 @@
   url: "http://www.linkedin.com/in/atharva-bhagwat"
   on-homepage: true
   cv-group: 2
-# - id: home
-#   description: "atharva-bhagwat.github.io"
-#   color: "#515151"
-#   class: "fas fa-home icon"
-#   url: "https://atharva-bhagwat.github.io"
-#   on-homepage: false
-#   cv-group: 1
 
-# - id: cv-web
-#   description: CV
-#   color: "#515151"
-#   class: "fa fa-address-card icon"
-#   url: "/cv"
-#   on-homepage: false
+- id: cmsb
+  description: "CMSB profile"
+  color: "#515151"
+  class: "fas fa-id-badge icon"
+  url: "https://cmsb.pitt.edu/people/atharva-bhagwat"
+  on-homepage: true
+  cv-group: 2
