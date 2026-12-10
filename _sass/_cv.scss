@@ -300,14 +300,14 @@
 		border-left: 0 !important;
 		color: $silver !important;
 	}
+}
 
-	a.cv-pi,
-	a.cv-pi:visited {
-		color: $orange;
-		font-weight: 600;
-	}
+a.cv-pi,
+a.cv-pi:visited {
+	color: $orange;
+	font-weight: 600;
+}
 
-	a.cv-pi:hover {
-		text-decoration: underline;
-	}
+a.cv-pi:hover {
+	text-decoration: underline;
 }
