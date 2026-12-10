@@ -1,6 +1,7 @@
 <div class="cv-left-date">{{ degree.years }} {{ degree.years-extra }}</div>
 <b>{{ degree.degree }}</b>
-<div><a href="{{ degree.institution-url }}">{{ degree.institution }}</a>, {{ degree.location }}</div>
+<div>{% if degree.institution-url %}<a href="{{ degree.institution-url }}">{{ degree.institution }}</a>{% else %}{{
+  degree.institution }}{% endif %}, {{ degree.location }}</div>
 
 {% if degree.thesis %}
 <div class="cv-description">

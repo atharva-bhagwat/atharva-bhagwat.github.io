@@ -37,10 +37,10 @@ title: Home
 
     <div style="font-size: 1rem">
         <div>
-        I am a PhD student in the <b><span class="cv-vis">Cell Molecular and Systems Biology (CMSB) Program at the University of Pittsburgh</span></b>, in the labs of <a href="https://jishnulab.org">Jishnu Das, PhD</a> and <a href="https://zhanglab.pitt.edu">Lianghui Zhang, PhD, MD</a>.
+        I am a PhD student in the <b><span class="cv-vis">Cell Molecular and Systems Biology (CMSB) Program at the University of Pittsburgh</span></b>, in the labs of <a href="https://jishnulab.org/">Dr. Jishnu Das</a> and <a href="https://zhanglab.pitt.edu/">Dr. Lianghui Zhang</a>.
         </div>
         <div>
-        <b>Research interests.</b> I am interested in computational systems biology with a focus on developing computational methods for spatial transcriptomics and single-cell data to study cellular dynamics and changes in tissue microenvironments with disease. My long-term goal is to build interpretable, data-driven methods that reveal how immune and tissue-level processes drive disease and point toward new therapeutic targets.
+        I am interested in computational systems biology, with a focus on developing computational methods for spatial transcriptomics and single-cell data to study cellular dynamics and changes in tissue microenvironments with disease. My long-term goal is to build interpretable, data-driven methods that reveal how immune and tissue-level processes drive disease and point toward new therapeutic targets.
         </div>
     </div>
 </div>
