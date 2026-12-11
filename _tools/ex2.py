@@ -7,6 +7,8 @@ output with the expected output. Exercises that use the real PTEN table show no 
 """
 import contextlib
 import io
+import os
+import tempfile
 
 from qbuild import code, details, esc
 
@@ -22,8 +24,14 @@ def _run(src):
     buf = io.StringIO()
     ns = {}
     code_src = src.replace(BASE_URL, LOCAL_BASE) if LOCAL_BASE else src
-    with contextlib.redirect_stdout(buf):
-        exec(code_src, ns)
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chdir(tmp)
+        try:
+            with contextlib.redirect_stdout(buf):
+                exec(code_src, ns)
+        finally:
+            os.chdir(here)
     return buf.getvalue().rstrip("\n")
 
 
@@ -84,6 +92,12 @@ ex(1, "e1b", "Pick a variant name apart",
    'name = "p.Val30Asp"',
    '# Print the old amino acid (letters 2 to 5), the position (letters 5 to 7), and the new amino acid (the last 3 letters).',
    'print(name[2:5])\nprint(name[5:7])\nprint(name[-3:])')
+
+ex(1, "e1d", "Save a file and read it back",
+   "Practise paths: save a small table to a file, then read it back by name. Run <code>%ls</code> in a separate cell to see the file appear in the working directory.",
+   'import pandas as pd\n\nsmall = pd.DataFrame({"sample": ["s1", "s2", "s3"], "reads": [120, 80, 45]})',
+   '# 1. Save small to a file called reads.csv (use .to_csv with index=False).\n# 2. Read reads.csv back into a table called again, and print it.',
+   'small.to_csv("reads.csv", index=False)\nagain = pd.read_csv("reads.csv")\nprint(again)')
 
 ex(1, "e1c", "Break the kernel's memory on purpose",
    "In a new cell write <code>score = 5</code> and run it. In a second cell write <code>print(score * 2)</code> and run it. "

@@ -31,11 +31,11 @@ SLUG = {12: "python-building-blocks", 1: "notebooks-text-loops", 2: "error-messa
         5: "functions", 7: "checking-real-data", 8: "summarising-regions", 9: "plotting-distributions", 10: "more-plots",
         11: "checking-conclusion", 0: "computer-setup", 6: "organising-project", 13: "running-scripts", 15: "biopython-extra",
         "hpc": "hpc", "cert": "certificate", "plan": "plan", "faq": "faq"}
-NAMES = {12: "Python building blocks", 1: "Notebooks, text and loops", 2: "Reading error messages", 3: "Tables with pandas",
+NAMES = {12: "Python building blocks", 1: "Notebooks, files, text and loops", 2: "Reading error messages", 3: "Tables with pandas",
          4: "Calculations and groups", 5: "Writing functions", 7: "Checking real data", 8: "Summarising by region",
          9: "Plotting distributions", 10: "More plots", 11: "Checking your conclusion", 0: "Setting up your computer",
          6: "Organising a project", 13: "Running a script", 15: "DNA sequences with Biopython", 14: "Warm-up"}
-SUBS = {14: "reading code like English, in about 10 minutes", 12: "values, lists, dictionaries, libraries, tables", 1: "cells, kernel memory, text, loops",
+SUBS = {14: "reading code like English, in about 10 minutes", 12: "values, lists, dictionaries, libraries, tables", 1: "cells, paths, kernel memory, text, loops",
         2: "what error messages mean and what to do", 3: "load a table, pick columns, filter rows", 4: "new columns, groups, pivots",
         5: "reuse code with a function", 7: "look at real data before trusting it", 8: "group, summarise, interpret",
         9: "histogram, box plot, violin, strip, count", 10: "scatter, line, heatmap", 11: "does the answer survive a different rule?",

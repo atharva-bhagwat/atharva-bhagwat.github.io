@@ -75,12 +75,38 @@ add(12, "Python building blocks", "Learn the small pieces everything else is bui
 # ======================================================================= Stage 1: notebooks, strings, loops
 VARIANTS = '["p.Gly12Gly", "p.Trp18Ter", "p.Leu25Pro", "p.Val30Asp",\n            "p.Gln36Ter", "p.Ile40Asn", "p.Ser45Thr", "p.Gly46Arg"]'
 
-add(1, "Notebooks, text and loops", "How notebooks work, why the kernel's memory matters, and how to work with text and repeat things.", [
+add(1, "Notebooks, files, text and loops", "How notebooks work, how a computer finds files, why the kernel's memory matters, and how to work with text and repeat things.", [
     p("A <strong>notebook</strong> mixes code, results and notes in one document. It is made of <strong>cells</strong>. A code cell holds Python and shows its result underneath. A text cell holds notes, headings and reminders for yourself."),
     callout("tip", "Keyboard shortcuts worth learning today",
             ul(["<kbd>Shift</kbd>+<kbd>Enter</kbd>: run the cell and move to the next one (Colab and VS Code).",
                 "Colab: <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>M</kbd> then <kbd>B</kbd> adds a cell below, then <kbd>D</kbd> deletes a cell.",
                 "In both, the <strong>+ Code</strong> and <strong>+ Text</strong> buttons add cells."])),
+    h3("Files, folders and paths"),
+    p("Before you load any data, you need to know how a computer finds a file. Files live inside <strong>folders</strong> (also called <strong>directories</strong>). "
+      "A <strong>path</strong> is the address of a file: the list of folders you pass through to reach it."),
+    table(["Where", "Example path"], [
+        ["Mac or Linux", "<code>/Users/maya/Documents/toy.csv</code>"],
+        ["Windows", "<code>C:\\Users\\maya\\Documents\\toy.csv</code>"],
+        ["Colab", "<code>/content/toy.csv</code>"],
+        ["A file on the web", "<code>https://atharvabhagwat.dev/assets/data/toy_vampseq_bin_counts.csv</code>"],
+    ]),
+    ul(["An <strong>absolute path</strong> starts at the very top of the computer (<code>/</code> on Mac, Linux and Colab, or <code>C:\\</code> on Windows). It works from anywhere.",
+        "A <strong>relative path</strong> starts from where you are now. <code>data/toy.csv</code> means: inside the folder <code>data</code>, which is in the folder I am standing in.",
+        "<code>..</code> means \"the folder above this one\", so <code>../toy.csv</code> is one level up. A single <code>.</code> means \"this folder\"."]),
+    p("The folder you are \"standing in\" is called the <strong>working directory</strong>. Every relative path starts from there. "
+      "Your notebook and your terminal each have one. In a notebook, two small commands show where you are and what is around you. "
+      "(Lines starting with <code>%</code> are notebook commands, not Python.)"),
+    code("%pwd      # print working directory: where am I?\n%ls       # list: what is in this folder?", "python", "run this in a notebook cell"),
+    p("In Colab, <code>%pwd</code> shows <code>/content</code>, and the folder icon on the left (the <strong>Files panel</strong>) shows the same folder. "
+      "Anything you upload lands there, and it disappears when the session ends."),
+    p("Now save a tiny table to a file, check that it appeared, and read it back using only its name. The name works because the file is in the working directory."),
+    code('import pandas as pd\n\nsmall = pd.DataFrame({"gene": ["geneA", "geneB"], "length": [36, 36]})\nsmall.to_csv("mini.csv", index=False)     # save to a file called mini.csv\n\nagain = pd.read_csv("mini.csv")          # read it back by name\nprint(again)', "python", "run this", test="z1_files"),
+    code("%ls", "python", "run this: is mini.csv in the list?"),
+    callout("trap", "FileNotFoundError almost always means the path is wrong",
+            p("Check, in this order: is the file name spelled exactly right (including <code>.csv</code>, and capital letters, which matter on Mac and Linux)? Is the file in the working directory? "
+              "Run <code>%pwd</code> and <code>%ls</code> to see. If the file is somewhere else, give the whole path, or move the file.")),
+    callout("tip", "Slashes on Windows",
+            p("In Python, write paths with forward slashes even on Windows: <code>\"C:/Users/maya/toy.csv\"</code>. A backslash inside quotes has a special meaning and causes odd errors.")),
     h3("The kernel has a memory"),
     p("Behind every notebook runs a <strong>kernel</strong>: a Python program that does the work. When you run a cell, the kernel runs it and <strong>remembers</strong> the variables you created. "
       "The notebook shows the code; the kernel holds the values. They can disagree. Try it with two cells:"),
@@ -154,7 +180,7 @@ add(2, "Reading error messages", "Everyone sees red error text all day. The skil
         ["<code>ValueError</code>", "The right kind of thing, but a value it cannot use, such as <code>int(\"abc\")</code>.", "Print the value you passed in."],
         ["<code>KeyError</code>", "A column or dictionary key is not there.", "<code>print(df.columns)</code>. Check spelling and capital letters."],
         ["<code>IndexError</code>", "You asked for item 10 of a list with 5 items.", "<code>print(len(my_list))</code>."],
-        ["<code>FileNotFoundError</code>", "The path points to nothing.", "Check the file name and which folder you are in."],
+        ["<code>FileNotFoundError</code>", "The path points to nothing.", "Check the file name and which folder you are in (<code>%pwd</code>, <code>%ls</code>; see Stage 1)."],
         ["<code>ModuleNotFoundError</code>", "The library is not installed here.", "In Colab, run <code>%pip install name</code>."],
     ]),
     h3("A routine that works"),

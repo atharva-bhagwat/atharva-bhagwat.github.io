@@ -173,7 +173,13 @@ NB["00_python_building_blocks"] = [
 
 # ----------------------------------------------------------------------------- Stage 1
 NB["01_notebooks_text_loops"] = [
-    ("md", "# Stage 1: Notebooks, text and loops\n\nHow notebooks work, how the kernel remembers things, and how to work with text and repeat actions.\n\n" + HOW),
+    ("md", "# Stage 1: Notebooks, files, text and loops\n\nHow notebooks work, how a computer finds files, how the kernel remembers things, and how to work with text and repeat actions.\n\n" + HOW),
+    ("md", "## Files, folders and paths\n\nA **path** is the address of a file. An **absolute** path starts at the top of the computer (`/content/toy.csv`). A **relative** path starts from where you are now (`data/toy.csv`). The folder you are standing in is the **working directory**, and relative paths start there. Lines that start with `%` are notebook commands. Run the next cell to see where you are and what is here (the folder icon on the left shows the same thing)."),
+    ("code", "%pwd\n%ls"),
+    ("md", "Save a tiny table to a file, then read it back using only its name:"),
+    ("code", site("z1_files")),
+    ("code", "%ls"),
+    ("md", "Is `mini.csv` in the list? It is, because it is in the working directory. If a file is somewhere else, you need to give its whole path. A `FileNotFoundError` almost always means a wrong name or a wrong folder: run `%pwd` and `%ls` and compare.\n\nOn Windows, write paths with forward slashes inside Python quotes: `\"C:/Users/maya/toy.csv\"`."),
     ("md", "## The kernel has a memory\n\nBehind this notebook runs a **kernel** that remembers every variable. Run the two cells below. Then change the first to `x = 100` but **do not run it**, and run the second again. What do you get, and why?"),
     ("code", site("z1_mem1")),
     ("code", site("z1_mem2")),
