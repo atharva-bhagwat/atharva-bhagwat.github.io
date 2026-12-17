@@ -31,13 +31,13 @@
 - title: "Relation Networks"
   authors:
     - Atharva Bhagwat
-  description: ""
+  description: "Separating perception from reasoning in visual question answering, using a Relation Network trained on the Sort-of-CLEVR dataset."
   month: "December"
   year: 2022
   url: https://atharvabhagwat.dev/articles/relation-networks
   image: /images/featured/relation_networks.jpg
   feature-title: "Relation Networks"
-  feature-description: ""
+  feature-description: "Separating perception from reasoning in visual question answering, using a Relation Network trained on the Sort-of-CLEVR dataset."
   featured: true
   parametric: false
   feature-parametric-order: 1000
@@ -45,13 +45,13 @@
 - title: "School Shootings in the US"
   authors:
     - Atharva Bhagwat
-  description: ""
+  description: "Exploratory visualizations of the K-12 School Shooting Database from 1970 to 2022, looking at incidents by year, season and location."
   month: "December"
   year: 2022
   url: https://atharvabhagwat.dev/articles/school-shootings
   image: /images/featured/school_shootings.png
   feature-title: "School Shootings in the US"
-  feature-description: ""
+  feature-description: "Exploratory visualizations of the K-12 School Shooting Database from 1970 to 2022, looking at incidents by year, season and location."
   featured: true
   parametric: false
   feature-parametric-order: 1000
