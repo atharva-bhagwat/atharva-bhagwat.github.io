@@ -1,4 +1,16 @@
 <head>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Set the theme before the page paints, so there is no flash of the wrong colours.
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || saved === "light") { document.documentElement.setAttribute("data-theme", saved); }
+        else if (dark) { document.documentElement.setAttribute("data-theme", "dark"); }
+      } catch (e) { /* storage blocked: the CSS falls back to the system setting */ }
+    })();
+  </script>
   <meta charset="utf-8">
   <link href="http://gmpg.org/xfn/11" rel="profile">
   <link href="https://fonts.googleapis.com/css?family=Gaegu:300,700" rel="stylesheet">

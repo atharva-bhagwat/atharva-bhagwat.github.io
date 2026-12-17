@@ -123,7 +123,7 @@ $cover-width: 8.5px;
 }
 
 .cover-links > .pub-misc > a {
-  background-color: #ffffff;
+  background-color: $bg-color;
 	padding: 0.25rem 0.55rem 0.25rem 0.55rem !important;
 	border-radius: 1rem;
   margin-right: 0rem;
@@ -131,7 +131,7 @@ $cover-width: 8.5px;
 
 .cover-links > .pub-misc > a:hover {
   color: #ffffff !important;
-  background-color: $blue;
+  background-color: $blue-bg;
 }
 
 @media screen and (max-width: $homepage-pre-mobile) {

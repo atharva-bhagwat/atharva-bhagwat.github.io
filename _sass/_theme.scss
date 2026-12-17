@@ -1,0 +1,191 @@
+// -----------------------------------------------------------------------------
+// Light and dark colour themes.
+//
+// Light is the default look. Dark is used when <html data-theme="dark"> is set
+// (by the switch, or on first visit when the visitor's system prefers dark).
+// Every colour in the other partials goes through these custom properties.
+//
+// Contrast (WCAG): body text, grey text and links all reach at least 4.5:1 on
+// the page background and on the "surface" colour in both themes.
+// -----------------------------------------------------------------------------
+
+@mixin theme-light {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --table-row: #f6f6f6;
+  --border: #dddddd;
+
+  --text: #414141;
+  --title: #313131;
+  --near-black: #111111;
+  --dark-gray: #333333;
+  --mid-gray: #555555;
+  --gray: #636363;
+  --silver: #6f6f6f;
+  --light-silver: #aaaaaa;
+  --moon-gray: #cccccc;
+  --light-gray: #eeeeee;
+
+  --blue: #1f6bd0;
+  --blue-bg: #1f6bd0;
+  --link-hover: #00449e;
+  --orange: #c2410c;
+  --gold: #8a5a00;
+  --code-color: #a63a45;
+  --intro-blue: #e4f2ff;
+
+  --black-025: rgba(0, 0, 0, 0.025);
+  --black-05: rgba(0, 0, 0, 0.05);
+  --black-10: rgba(0, 0, 0, 0.1);
+  --black-30: rgba(0, 0, 0, 0.3);
+  --black-60: rgba(0, 0, 0, 0.6);
+
+  --footer-bg: #1e1e24;
+  --footer-text: #e6e6e6;
+}
+
+@mixin theme-dark {
+  --bg: #121418;
+  --surface: #1a1d23;
+  --table-row: #171a20;
+  --border: #343a46;
+
+  --text: #e4e7eb;
+  --title: #f2f4f7;
+  --near-black: #f6f7f9;
+  --dark-gray: #eceff3;
+  --mid-gray: #cfd4db;
+  --gray: #b0b7c1;
+  --silver: #9aa3af;
+  --light-silver: #5a6270;
+  --moon-gray: #3a414d;
+  --light-gray: #2a2f38;
+
+  --blue: #7cb3ff;
+  --blue-bg: #2a68cc;
+  --link-hover: #a9cdff;
+  --orange: #ff9d5c;
+  --gold: #f2c14e;
+  --code-color: #ff8f9a;
+  --intro-blue: #16283f;
+
+  --black-025: rgba(255, 255, 255, 0.04);
+  --black-05: rgba(255, 255, 255, 0.07);
+  --black-10: rgba(255, 255, 255, 0.12);
+  --black-30: rgba(255, 255, 255, 0.25);
+  --black-60: rgba(255, 255, 255, 0.72);
+
+  --footer-bg: #0a0c0f;
+  --footer-text: #d6dae0;
+}
+
+// Code blocks highlighted by Jekyll (rouge). The light colours are in _syntax.scss.
+@mixin syntax-dark {
+  .highlight { background: transparent; color: var(--text); }
+  .highlight .c, .highlight .cm, .highlight .c1 { color: #8b95a3; }
+  .highlight .cp, .highlight .cs, .highlight .gh, .highlight .gu, .highlight .go { color: #aab1bb; }
+  .highlight .err, .highlight .gr, .highlight .gt, .highlight .ne, .highlight .nf { color: #ff8f9a; }
+  .highlight .err { background-color: #3a1f24; }
+  .highlight .gd { color: #ffd7d7; background-color: #4a1f24; }
+  .highlight .gi { color: #d7ffd7; background-color: #1f3a24; }
+  .highlight .gp, .highlight .nn { color: #b0b7c1; }
+  .highlight .kt, .highlight .nc, .highlight .nt { color: #8cb4ff; }
+  .highlight .m, .highlight .na, .highlight .no, .highlight .nv { color: #4dd0c8; }
+  .highlight .s { color: #ff9fb0; }
+  .highlight .nb { color: #5cc8ff; }
+  .highlight .ni { color: #d9a3ff; }
+  .highlight .w { color: #6b7380; }
+}
+
+:root {
+  @include theme-light;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  @include theme-dark;
+  color-scheme: dark;
+  @include syntax-dark;
+}
+
+// First visit with no saved choice (and before the script runs): follow the system.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include theme-dark;
+    color-scheme: dark;
+    @include syntax-dark;
+  }
+}
+
+// Printing is always light, so text never prints pale-on-white.
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme]) {
+    @include theme-light;
+  }
+}
+
+// The coloured social icons are brightened in dark mode so they stay visible.
+:root[data-theme="dark"] .cv-social-link-icon-wrapper i { filter: brightness(1.7); }
+
+// Small year labels next to links on the Projects and Everything else pages
+.year-tag { color: $silver; }
+
+// Photos are slightly dimmed in dark mode so they do not glare.
+:root[data-theme="dark"] img { filter: brightness(0.92); }
+
+// -----------------------------------------------------------------------------
+// The light/dark switch (top right of every page)
+// -----------------------------------------------------------------------------
+button.theme-toggle {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  z-index: 100;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  background: $bg-color;
+  color: $text-color;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+button.theme-toggle:hover {
+  background: $near-white;
+  border-color: $silver;
+  color: $title-color;
+}
+
+button.theme-toggle:focus-visible {
+  outline: 3px solid $blue;
+  outline-offset: 2px;
+}
+
+button.theme-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+button.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] button.theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] button.theme-toggle .icon-moon { display: none; }
+
+// Keep the navigation pills clear of the switch on pages that have a header.
+#masthead > nav { margin-right: 3rem; }
+
+@media screen and (max-width: $mobile) {
+  #masthead > nav { margin-right: 0; }
+  button.theme-toggle { top: 0.5rem; right: 0.5rem; }
+}
+
+@media print {
+  button.theme-toggle { display: none; }
+}

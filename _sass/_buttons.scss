@@ -5,8 +5,9 @@ button {
   padding-bottom: 0.75rem;
   padding-right: 1rem;
   padding-left: 1rem;
-  background: $white;
-  border: solid 1px $blue;
+  color: $text-color;
+  background: $bg-color;
+  border: solid 1px $blue-bg;
 
     -webkit-transition: 0.35s color ease, 0.35s background-color ease;
        -moz-transition: 0.35s color ease, 0.35s background-color ease;
@@ -16,8 +17,8 @@ button {
 }
 
 button:hover, button.hover {
-  border-color: $blue;
-  background-color: $blue;
+  border-color: $blue-bg;
+  background-color: $blue-bg;
   color: $white;
   cursor: pointer;
 }

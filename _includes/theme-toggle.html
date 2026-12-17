@@ -1,0 +1,32 @@
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+</button>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  var query = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function saved() { try { return localStorage.getItem("theme"); } catch (e) { return null; } }
+  function current() { return root.getAttribute("data-theme") || (query.matches ? "dark" : "light"); }
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  }
+
+  apply(current());
+
+  button.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", next); } catch (e) { /* private mode: still switch for this visit */ }
+    apply(next);
+  });
+
+  // Until the visitor chooses, follow the system setting if it changes.
+  var onChange = function (event) { if (!saved()) { apply(event.matches ? "dark" : "light"); } };
+  if (query.addEventListener) { query.addEventListener("change", onChange); } else if (query.addListener) { query.addListener(onChange); }
+})();
+</script>

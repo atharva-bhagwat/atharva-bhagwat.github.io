@@ -1,45 +1,46 @@
+// NOTE: colours that change with the theme are CSS custom properties, defined in _theme.scss.
 // Breakpoints
 $mobile: 768px;
 $homepage-pre-mobile: 1100px;
 
 // Colors
-$text-color: #414141;
-$title-color: #313131;
-$bg-color: #ffffff;
-$border-color: #dddddd;
+$text-color: var(--text);
+$title-color: var(--title);
+$bg-color: var(--bg);
+$border-color: var(--border);
 
-$footer-bg: #1E1E24;
-$footer-text: #e6e6e6;
+$footer-bg: var(--footer-bg);
+$footer-text: var(--footer-text);
 
-$code-color: #bf616a;
+$code-color: var(--code-color);
 
-$table-row-color: #f6f6f6;
-$table-border-color: #ddd;
+$table-row-color: var(--table-row);
+$table-border-color: var(--border);
 
 // Tachyons
 $black: #000;
-$near-black: #111;
-$dark-gray:#333;
-$mid-gray:#555;
-$gray: #777;
-$silver: #999;
-$light-silver: #aaa;
-$moon-gray: #ccc;
-$light-gray: #eee;
-$near-white: #f4f4f4;
+$near-black: var(--near-black);
+$dark-gray:var(--dark-gray);
+$mid-gray:var(--mid-gray);
+$gray: var(--gray);
+$silver: var(--silver);
+$light-silver: var(--light-silver);
+$moon-gray: var(--moon-gray);
+$light-gray: var(--light-gray);
+$near-white: var(--surface);
 $white: #fff;
 
 $black-90: rgba(0,0,0,.9);
 $black-80: rgba(0,0,0,.8);
 $black-70: rgba(0,0,0,.7);
-$black-60: rgba(0,0,0,.6);
+$black-60: var(--black-60);
 $black-50: rgba(0,0,0,.5);
 $black-40: rgba(0,0,0,.4);
-$black-30: rgba(0,0,0,.3);
+$black-30: var(--black-30);
 $black-20: rgba(0,0,0,.2);
-$black-10: rgba(0,0,0,.1);
-$black-05: rgba(0,0,0,.05);
-$black-025: rgba(0,0,0,.025);
+$black-10: var(--black-10);
+$black-05: var(--black-05);
+$black-025: var(--black-025);
 $black-0125: rgba(0,0,0,.0125);
 
 $white-90: rgba(255,255,255,.9);
@@ -58,8 +59,8 @@ $white-0125: rgba(255,255,255,.0125);
 $dark-red:  #e7040f;
 $red:  #ff4136;
 $light-red:  #ff725c;
-$orange:  #ff6300;
-$gold:  #ffb700;
+$orange:  var(--orange);
+$gold:  var(--gold);
 $yellow:  #ffd700;
 $light-yellow:  #fbf1a9;
 $purple:  #5e2ca5;
@@ -72,8 +73,8 @@ $dark-green:  #137752;
 $green:  #19a974;
 $light-green:  #9eebcf;
 $navy:  #001b44;
-$dark-blue:  #00449e;
-$blue:  #357edd;
+$dark-blue:  var(--link-hover);
+$blue:  var(--blue);
 $light-blue:  #96ccff;
 $lightest-blue:  #cdecff;
 $washed-blue:  #f6fffe;
@@ -81,6 +82,9 @@ $washed-green:  #e8fdf5;
 $washed-yellow:  #fffceb;
 $washed-red:  #ffdfdf;
 
-$intro-blue: #e4f2ff;
+$intro-blue: var(--intro-blue);
 
 $border-radius: 1rem;
+
+// Used for backgrounds that carry white text (button and chip hover states)
+$blue-bg: var(--blue-bg);
