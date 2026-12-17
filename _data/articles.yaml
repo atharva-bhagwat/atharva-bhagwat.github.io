@@ -8,8 +8,8 @@
   year: 2026
   url: https://atharvabhagwat.dev/articles/intro-to-python-biosci
   image: /images/featured/bioinformatics_programming_python.png
-  feature-title: "Introduction to Bioinformatics Programming in Python."
-  feature-description: "A gentle start: learn Python on real biological data, from your browser to the HPC cluster"
+  feature-title: "Introduction to Bioinformatics Programming in Python"
+  feature-description: "Learn Python on real biological data, from your browser to the HPC cluster."
   featured: true
   parametric: false
   feature-parametric-order: 1000
