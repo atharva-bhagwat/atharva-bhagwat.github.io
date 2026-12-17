@@ -22,7 +22,7 @@ $cover-width: 8.5px;
 .cover {
   height: $cover-height*$cover-size-scalar;
   // width: $cover-width*$cover-size-scalar;
-  
+
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -60,7 +60,7 @@ $cover-width: 8.5px;
   color: $title-color;
 }
 
-.cover-top a:hover{
+.cover-top a:hover {
   text-decoration: none !important;
 }
 
@@ -75,14 +75,17 @@ $cover-width: 8.5px;
 
 .cover-footer-wrapper {
   display: flex;
-  justify-content: space-between; 
+  justify-content: space-between;
 }
 
-.cover-venue, .cover-year, .cover-links {
+.cover-venue,
+.cover-year,
+.cover-links {
   font-size: 0.75rem;
 }
 
-.cover-venue, .cover-year {
+.cover-venue,
+.cover-year {
   padding-bottom: 0.5rem;
 }
 
@@ -104,7 +107,7 @@ $cover-width: 8.5px;
   padding: 0.5rem;
 }
 
-.cover-image > a > img {
+.cover-image>a>img {
   border-radius: 1rem;
   border: 1px solid $black-05;
   // padding: 0.25rem;
@@ -115,23 +118,115 @@ $cover-width: 8.5px;
   text-decoration: none;
 }
 
-.cover-links > .pub-misc {
+.cover-links>.pub-misc {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
   align-items: flex-start;
 }
 
-.cover-links > .pub-misc > a {
+.cover-links>.pub-misc>a {
   background-color: $bg-color;
-	padding: 0.25rem 0.55rem 0.25rem 0.55rem !important;
-	border-radius: 1rem;
+  padding: 0.25rem 0.55rem 0.25rem 0.55rem !important;
+  border-radius: 1rem;
   margin-right: 0rem;
 }
 
-.cover-links > .pub-misc > a:hover {
+.cover-links>.pub-misc>a:hover {
   color: #ffffff !important;
   background-color: $blue-bg;
+}
+
+// -----------------------------------------------------------------------------
+// Article list (articles page): a thumbnail beside the text, separated by thin
+// lines, with no boxes. Used by adding the class cover-wrapper-list.
+// -----------------------------------------------------------------------------
+.cover-wrapper-list {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.cover-wrapper-list .cover {
+  height: auto;
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1rem 0;
+  background-color: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid $border-color;
+  transition: none;
+}
+
+.cover-wrapper-list .cover:last-child {
+  border-bottom: 0;
+}
+
+.cover-wrapper-list .cover:hover {
+  background-color: transparent;
+  transform: none;
+}
+
+.cover-wrapper-list .cover-image {
+  padding: 0;
+}
+
+.cover-wrapper-list .cover-image>a {
+  display: block;
+}
+
+.cover-wrapper-list .cover-image>a>img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background-color: $near-white;
+  border-radius: 0.5rem;
+  border: 1px solid $border-color;
+}
+
+.cover-wrapper-list .cover-inner {
+  padding: 0;
+  justify-content: flex-start;
+  gap: 0.35rem;
+}
+
+.cover-wrapper-list .cover-title {
+  font-size: 1.2rem;
+  text-transform: none;
+}
+
+.cover-wrapper-list .cover-top a:hover {
+  text-decoration: underline !important;
+}
+
+.cover-wrapper-list .cover-subtitle {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding: 0.2rem 0;
+}
+
+.cover-wrapper-list .cover-venue {
+  padding-bottom: 0;
+  font-size: 0.8rem;
+}
+
+.cover-wrapper-list .cover-links>.pub-misc>a {
+  background-color: $near-white;
+}
+
+@media (max-width: $mobile) {
+  .cover-wrapper-list .cover {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 1rem 0;
+  }
+
+  .cover-wrapper-list .cover-image>a>img {
+    max-height: 12rem;
+  }
 }
 
 @media screen and (max-width: $homepage-pre-mobile) {

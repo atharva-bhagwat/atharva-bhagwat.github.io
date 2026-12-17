@@ -1,6 +1,7 @@
 $cv-icon-aspect-ratio: 1.33;
 
-#intro-wrapper > div, .intro-text {
+#intro-wrapper>div,
+.intro-text {
 	font-size: 1.2em;
 }
 
@@ -19,12 +20,15 @@ $cv-icon-aspect-ratio: 1.33;
 	// display: flex;
 	// flex-direction: column;
 	// justify-content: center;
+	flex: none; // do not let a long name squeeze the photo narrower
 }
 
 #intro-image {
 	// border-radius: 5rem;
 	height: 8rem;
 	width: 8rem;
+	object-fit: cover;
+	object-position: 50% 12%;
 }
 
 #intro-title-text-wrapper {
@@ -48,15 +52,15 @@ $cv-icon-aspect-ratio: 1.33;
 }
 
 #intro-subtitle-a {
-  color: $silver;
-  text-decoration: none;
+	color: $silver;
+	text-decoration: none;
 }
 
 #intro-subtitle-a:hover {
 	color: $dark-blue;
 	text-decoration: underline;
 	text-decoration-color: $light-silver;
-} 
+}
 
 #intro-title-socials {
 	margin-top: 0.25rem;
@@ -73,7 +77,7 @@ $cv-icon-aspect-ratio: 1.33;
 	height: 2.5rem; // must match .social-link > i {height}
 }
 
-.social-link > i {
+.social-link>i {
 	text-align: center;
 	height: 2.5rem;
 	width: 2.5rem;
@@ -86,7 +90,7 @@ $cv-icon-aspect-ratio: 1.33;
 	// transform: scale(1.03);
 }
 
-.social-link-text-wrapper > a {
+.social-link-text-wrapper>a {
 	color: $text-color;
 }
 
@@ -101,7 +105,7 @@ $cv-icon-aspect-ratio: 1.33;
 	font-size: 1rem !important;
 }
 
-#intro-cv > a {
+#intro-cv>a {
 	color: $text-color;
 }
 
@@ -113,7 +117,7 @@ $cv-icon-aspect-ratio: 1.33;
 
 .home-hr {
 	margin: 2.5rem 0;
-	
+
 }
 
 .feature-title {
@@ -124,7 +128,7 @@ $cv-icon-aspect-ratio: 1.33;
 	// text-align: center;
 }
 
-.feature-title > a {
+.feature-title>a {
 	font-weight: 600;
 }
 
@@ -152,7 +156,7 @@ $cv-icon-aspect-ratio: 1.33;
 	margin-bottom: 1.5rem;
 }
 
-#everything-else > a {
+#everything-else>a {
 	background-color: $black-025;
 	border-radius: 5rem;
 	padding: 0.25rem 0.25rem;
@@ -165,16 +169,22 @@ $cv-icon-aspect-ratio: 1.33;
 	font-weight: 500;
 }
 
-#everything-else > a:hover {
+#everything-else>a:hover {
 	text-decoration: none;
 	background: $black-05;
 	transform: scale(1.03);
 }
 
 @media screen and (max-width: $homepage-pre-mobile) {
-	#intro-wrapper, .feature-title, .feature-text, .intro-text, .home-hr {
+
+	#intro-wrapper,
+	.feature-title,
+	.feature-text,
+	.intro-text,
+	.home-hr {
 		grid-column: page !important;
 	}
+
 	#everything-else {
 		grid-column: page !important;
 		display: flex;
@@ -201,7 +211,7 @@ $cv-icon-aspect-ratio: 1.33;
 		flex-direction: row;
 	}
 
-	#everything-else > a {
+	#everything-else>a {
 		background-color: $black-025;
 		border-radius: 5rem;
 		padding: 0.5rem 1.15rem;
