@@ -10,7 +10,7 @@ title: Home
       <span class="portrait" style="--pw:{{ me["portrait-width"] | default: 176 }};--ph:{{ me["portrait-height"] | default: 220 }};--pp:{{ me["portrait-position"] | default: "50% 20%" }};--pz:{{ me["portrait-zoom"] | default: 1.25 }}"><img src="{{ me.portrait | default: "/images/portrait.jpg" }}" alt="{{ me["portrait-alt"] | default: "Atharva Bhagwat" }}"></span>
       <h1>Atharva Bhagwat</h1>
     </div>
-    <div class="subtitle">Ph.D. Student, <a href="https://www.cellbiology.pitt.edu/cmsb" target="_blank" rel="noopener">CMSB Program at University of Pittsburgh</a></div>
+    <div class="subtitle">Ph.D. Student, <a href="https://www.cellbiology.pitt.edu/cmsb" target="_blank" rel="noopener">University of Pittsburgh</a></div>
     <div class="bio">
       <p>I am a PhD student in the labs of <a class="cv-pi" href="https://jishnulab.org/">Dr. Jishnu Das</a> and <a class="cv-pi" href="https://zhanglab.pitt.edu/">Dr. Lianghui Zhang</a>.</p>
       <p>I am interested in <b>computational systems biology</b>, with a focus on developing computational methods for <b class="cv-vis">spatial transcriptomics</b> and <b class="cv-vis">single-cell data</b> to study cellular dynamics and changes in tissue microenvironments with disease. My long-term goal is to build interpretable, data-driven methods that reveal how immune and tissue-level processes drive disease and point toward new therapeutic targets.</p>

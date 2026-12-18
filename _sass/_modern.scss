@@ -34,7 +34,7 @@ h1, h2, h3, h4 {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--spot);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -124,4 +124,10 @@ hr {
 
 @media (prefers-reduced-motion: reduce) {
   .toast { transition: none; }
+}
+
+// Room between the header line and the title of an article or guide page
+.post-header {
+  margin-top: 2.6rem;
+  margin-bottom: 1.2rem;
 }

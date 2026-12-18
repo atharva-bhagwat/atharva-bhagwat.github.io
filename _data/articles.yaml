@@ -62,8 +62,8 @@
   description: "Six detective stories solved with SQL queries."
   month: "2025"
   year: 2025
-  url: https://atharvabhagwat.dev/everything-else/
+  url: https://atharvabhagwat.dev/projects/sql-noir/
+  image: /images/featured/sql_noir.png
   feature-title: "SQL Noir"
   feature-description: "Six detective stories solved with SQL queries."
-  featured: false
-  home: true
+  featured: true

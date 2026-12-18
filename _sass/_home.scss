@@ -60,7 +60,7 @@ body.home {
 .home a:focus-visible,
 .home button:focus-visible,
 .home summary:focus-visible {
-  outline:2px solid var(--spot);
+  outline:2px solid var(--focus);
   outline-offset:5px;
 }
 .home .sr,
@@ -761,7 +761,7 @@ html:has(dialog[open]) {
 .home .bio a.cv-pi { color:var(--spot-ink); font-weight:600; text-decoration:none; }
 .home .bio a.cv-pi:hover { text-decoration:underline; text-underline-offset:.18em; text-decoration-color:var(--spot); }
 .home .bio b { font-weight:600; color:var(--ink); }
-.home .bio b.cv-vis { color:var(--blue); }
+.home .bio b.cv-vis { color:var(--ink); background:linear-gradient(transparent 58%, var(--gold-tint) 58%); }
 
 // ---- gallery covers (only used if SHOW_GALLERY is turned on in home.js) ----------
 .home .plate.no-figure { display:grid; place-content:center; text-align:center; color:var(--muted); font-size:15px; font-weight:500; }
@@ -795,3 +795,8 @@ html:has(dialog[open]) {
 
 // ---- no line under the last paper in the list ---------------------------------
 .home .list article:last-child { border-bottom:0; padding-bottom:0; }
+
+// ---- citation count next to each paper's links ---------------------------------
+.home .links .cites { color:var(--muted); font-size:13px; letter-spacing:-.008em; margin-left:auto; }
+.home .links .cites[hidden] { display:none; }
+@media(max-width:620px){ .home .links .cites { margin-left:0; } }

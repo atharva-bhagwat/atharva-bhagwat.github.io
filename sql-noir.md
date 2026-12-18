@@ -1,10 +1,11 @@
 ---
-layout: page
-title: Everything Else
-permalink: everything-else/
+layout: guide
+title: SQL Noir
+permalink: projects/sql-noir/
+redirect_from:
+  - /everything-else/
+  - /everything-else
 ---
-## SQL Noir
-
 Puzzles are fun. Solving them with code is even better. This page contains my walkthroughs for SQLNoir, an interactive mystery game where each case is solved through SQL queries.
 
 <ul>

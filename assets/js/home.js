@@ -43,6 +43,7 @@ const projects=JSON.parse(document.getElementById('studies-data').textContent).m
   url:r.url,
   pdf:r.pdf?'/'+String(r.pdf).replace(/^\/+/,''):'',
   code:r.code||'',
+  citations:typeof r.citations==='number'?r.citations:null,
   figure:r.figure||'',
   authors:r.authors.map(name=>equal.includes(name)?name+'*':name)
  }
@@ -64,8 +65,42 @@ function links(p){
   <a href="${esc(p.url)}" target="_blank" rel="noopener">Paper ${icon('external')}</a>
   ${p.pdf?`<a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ${icon('external')}</a>`:''}
   ${p.code?`<a href="${esc(p.code)}" target="_blank" rel="noopener">Code ${icon('external')}</a>`:''}
+  ${p.doi?`<span class="cites" data-doi="${esc(p.doi)}" title="Citation count from OpenAlex. Google Scholar may show a higher number." ${p.citations!==null?'':'hidden'}>${p.citations!==null?'Cited by '+p.citations:''}</span>`:''}
  </div>`
 }
+// Citation counts: fetched live when the page opens (OpenAlex first, then Crossref),
+// remembered in this browser for 12 hours so the page stays quick. If both are unreachable,
+// the optional "citations:" number in the data file is shown instead, or nothing.
+const CITE_TTL=12*60*60*1000
+async function citedBy(doi){
+ const key='cites:'+doi
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)||'null')
+  if(saved&&Date.now()-saved.t<CITE_TTL)return saved.n
+ }catch{}
+ let n=null
+ try{
+  const res=await fetch('https://api.openalex.org/works/doi:'+doi+'?select=cited_by_count')
+  if(res.ok){const data=await res.json();if(typeof data.cited_by_count==='number')n=data.cited_by_count}
+ }catch{}
+ if(n===null){
+  try{
+   const res=await fetch('https://api.crossref.org/works/'+doi)
+   if(res.ok){const data=await res.json();const c=data.message&&data.message['is-referenced-by-count'];if(typeof c==='number')n=c}
+  }catch{}
+ }
+ if(n!==null){try{localStorage.setItem(key,JSON.stringify({n,t:Date.now()}))}catch{}}
+ return n
+}
+function showCitations(){
+ papersEl.querySelectorAll('.cites[data-doi]').forEach(async el=>{
+  const n=await citedBy(el.dataset.doi)
+  if(n===null||!el.isConnected)return
+  el.textContent='Cited by '+n.toLocaleString('en-US')
+  el.hidden=false
+ })
+}
+
 function plate(p,i){
  if(!p.figure) return `<span class="plate no-figure">${esc(p.journal)}<span>${p.year}</span></span>`
  return `<span class="plate has-figure">
@@ -92,6 +127,7 @@ function render(layout){
    ${gallery?'':links(p)}
   </article>`
  }).join('')
+ showCitations()
  views.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===layout))
  const alternate=gallery?'List':'Gallery'
  switchView.dataset.view=alternate.toLowerCase()

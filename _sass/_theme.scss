@@ -26,10 +26,10 @@
   --moon-gray: #d5d5d2;
   --light-gray: #eeedea;
 
-  --blue: #1f5fb8;
-  --blue-bg: #1f5fb8;
-  --link-hover: #b8380f;
-  --orange: #b8380f;
+  --blue: #003594;
+  --blue-bg: #003594;
+  --link-hover: #003594;
+  --orange: #003594;
   --gold: #8a5a00;
   --code-color: #a63a45;
   --intro-blue: #f3f2ef;
@@ -43,16 +43,19 @@
   --footer-bg: #fdfdfc;
   --footer-text: #515150;
 
-  // Tokens used by the home page and the redesigned header and footer
+  // Tokens used by the home page and the redesigned header and footer.
+  // Accent colours are the University of Pittsburgh palette (brand.pitt.edu): Royal Blue #003594 and Gold #FFB81C.
   --ink: #1c1c1b;
   --secondary: #515150;
   --muted: #706f6c;
   --rule: #e7e6e3;
-  --spot: #f45225;
-  --spot-ink: #b8380f;
+  --spot: #ffb81c;
+  --spot-ink: #003594;
   --plate: #eeedea;
   --icon: #393938;
-  --selection: #ffd6c8;
+  --selection: #dbeeff;
+  --focus: #003594;
+  --gold-tint: rgba(255, 184, 28, 0.42);
   --shadow: rgba(0, 0, 0, 0.14);
   --backdrop: rgba(16, 16, 15, 0.36);
   --underline: #bdbdb8;
@@ -75,11 +78,11 @@
   --moon-gray: #3a3a37;
   --light-gray: #2a2a28;
 
-  --blue: #8fb8ff;
+  --blue: #66b2e3;
   --blue-bg: #2a62c0;
-  --link-hover: #ff8d6a;
-  --orange: #ff9d78;
-  --gold: #f2c14e;
+  --link-hover: #ffb81c;
+  --orange: #ffb81c;
+  --gold: #ffb81c;
   --code-color: #ff8f9a;
   --intro-blue: #1b1b1a;
 
@@ -96,11 +99,13 @@
   --secondary: #c4c3be;
   --muted: #97968f;
   --rule: #2d2d2b;
-  --spot: #ff6a3d;
-  --spot-ink: #ff8d6a;
+  --spot: #ffb81c;
+  --spot-ink: #ffb81c;
   --plate: #1d1d1b;
   --icon: #d6d5d0;
-  --selection: #5a2a1a;
+  --selection: rgba(255, 184, 28, 0.38);
+  --focus: #ffb81c;
+  --gold-tint: rgba(255, 184, 28, 0.3);
   --shadow: rgba(0, 0, 0, 0.6);
   --backdrop: rgba(0, 0, 0, 0.62);
   --underline: #5e5d59;
