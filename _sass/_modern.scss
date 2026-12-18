@@ -131,3 +131,32 @@ hr {
   margin-top: 2.6rem;
   margin-bottom: 1.2rem;
 }
+
+// Images inside articles: keep their own size (never stretched to the full column), with room above and below.
+main p > img,
+main > img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4rem 0;
+  border-radius: 6px;
+}
+
+// Two images side by side. Use:  <div class="image-pair"> <img ...> <img ...> </div>  (no blank lines inside)
+.image-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+
+.image-pair img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 6px;
+}
+
+@media screen and (max-width: 480px) {
+  .image-pair { grid-template-columns: 1fr; }
+}

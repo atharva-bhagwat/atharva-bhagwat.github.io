@@ -551,6 +551,11 @@ body.home {
   padding: 26px 0;
 }
 
+// No line above the first section (on phones the tab bar already has one)
+.home .history>:nth-child(-n+2) {
+  border-top: 0;
+}
+
 .home .history p {
   font-size: 15px;
   color: var(--secondary);
@@ -1026,7 +1031,8 @@ html:has(dialog[open]) {
 }
 
 // ---- no line under the last paper in the list ---------------------------------
-.home .list article:last-child {
+.home .list article:last-child,
+.home .essay:last-child {
   border-bottom: 0;
   padding-bottom: 0;
 }
@@ -1048,3 +1054,14 @@ html:has(dialog[open]) {
     margin-left: 0;
   }
 }
+// ---- footer on the home page: same width as the page content ---------------------
+.home .site-footer {
+  display: block;
+  width: min(87%, 1150px);
+  margin: 0 auto;
+  padding-bottom: 2.6rem;
+}
+.home .site-footer .bar { grid-column: auto; }
+@media(max-width:900px) { .home .site-footer { width: min(88%, 720px); } }
+@media(max-width:620px) { .home .site-footer { width: 91%; } }
+@media(max-width:480px) { .home .site-footer { width: min(89%, 450px); } }
