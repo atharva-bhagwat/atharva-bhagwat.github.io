@@ -59,29 +59,11 @@ const fmtAuthors=names=>names.map(name=>name.startsWith('Atharva')?`<strong>${es
 function metadata(p){
  return `${esc(p.journal)}<span aria-hidden="true"> · </span>${p.year}`
 }
-function bibtex(p){
- const names=p.authors.map(n=>n.replace(/\*$/,''))
- const key=names[0].split(' ').pop()+p.year
- // Fields that are not in the data file are simply left out.
- const fields=[
-  ['title','{'+p.publication+'}'],
-  ['author',names.join(' and ')],
-  ['journal',p.journal],
-  ['year',p.year],
-  ['volume',p.volume],
-  ['pages',p.pages],
-  ['doi',p.doi],
-  ['url',p.doi?'https://doi.org/'+p.doi:p.url]
- ].filter(f=>f[1]!==undefined&&f[1]!==null&&f[1]!=='')
- return '@article{'+key+',\n'+fields.map(f=>'  '+f[0]+' = {'+f[1]+'}').join(',\n')+'\n}\n'
-}
 function links(p){
- const bib='data:text/plain;charset=utf-8,'+encodeURIComponent(bibtex(p))
- return `<div class="links">
+  return `<div class="links">
   <a href="${esc(p.url)}" target="_blank" rel="noopener">Paper ${icon('external')}</a>
   ${p.pdf?`<a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ${icon('external')}</a>`:''}
   ${p.code?`<a href="${esc(p.code)}" target="_blank" rel="noopener">Code ${icon('external')}</a>`:''}
-  <a href="${bib}" download="${esc(p.id)}.bib">BibTeX ${icon('download')}</a>
  </div>`
 }
 function plate(p,i){
@@ -166,6 +148,7 @@ dialog.addEventListener('click',e=>{
 
 function showSection(){
  let chosen=location.hash.slice(1)
+ if(chosen==='writing')chosen='projects'   // old address
  if(!Array.from(pages).some(el=>el.dataset.page===chosen))chosen='research'
  for(const page of pages)page.hidden=page.dataset.page!==chosen
  for(const a of nav.children){
@@ -181,23 +164,3 @@ window.addEventListener('hashchange',()=>{
 })
 render(SHOW_GALLERY?'gallery':'list')
 showSection()
-
-const copy=document.querySelector('[data-copy]')
-let restore
-copy.addEventListener('click',async()=>{
- try{
-  await navigator.clipboard.writeText(copy.dataset.copy)
-  copy.innerHTML=icon('check')
-  copy.dataset.hint='Copied'
- }catch{
-  const selection=getSelection()
-  selection.selectAllChildren(copy.previousElementSibling)
-  copy.dataset.hint='Email selected'
- }
- document.querySelector('[role="status"]').textContent=copy.dataset.hint
- clearTimeout(restore)
- restore=setTimeout(()=>{
-  copy.innerHTML=icon('copy')
-  copy.dataset.hint='Copy email'
- },1800)
-})

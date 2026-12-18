@@ -6,7 +6,8 @@ title: Home
 <div class="layout">
   <div class="side">
     <div class="identity">
-      <span class="portrait"><img src="/images/portrait.jpg" width="104" height="104" alt="Atharva Bhagwat"></span>
+      {% assign me = site.data.profile %}
+      <span class="portrait" style="--pw:{{ me["portrait-width"] | default: 176 }};--ph:{{ me["portrait-height"] | default: 220 }};--pp:{{ me["portrait-position"] | default: "50% 20%" }};--pz:{{ me["portrait-zoom"] | default: 1.25 }}"><img src="{{ me.portrait | default: "/images/portrait.jpg" }}" alt="{{ me["portrait-alt"] | default: "Atharva Bhagwat" }}"></span>
       <h1>Atharva Bhagwat</h1>
     </div>
     <div class="subtitle">Ph.D. Student, <a href="https://www.cellbiology.pitt.edu/cmsb" target="_blank" rel="noopener">CMSB Program at University of Pittsburgh</a></div>
@@ -15,7 +16,7 @@ title: Home
       <p>I am interested in <b>computational systems biology</b>, with a focus on developing computational methods for <b class="cv-vis">spatial transcriptomics</b> and <b class="cv-vis">single-cell data</b> to study cellular dynamics and changes in tissue microenvironments with disease. My long-term goal is to build interpretable, data-driven methods that reveal how immune and tissue-level processes drive disease and point toward new therapeutic targets.</p>
     </div>
     <div class="social">
-      <a href="mailto:{{ site.author.email }}" aria-label="Email Atharva" data-hint="Email"><i data-icon="mail"></i></a>
+      <a href="mailto:{{ site.author.email }}" data-copy="{{ site.author.email }}" aria-label="Copy email address" data-hint="Copy email"><i data-icon="mail"></i></a>
       <a href="https://scholar.google.com/citations?user=SczV-GUAAAAJ&amp;hl=en" aria-label="Google Scholar" data-hint="Google Scholar"><i data-icon="cap"></i></a>
       <a href="https://github.com/atharva-bhagwat" aria-label="GitHub" data-hint="GitHub"><i data-icon="github"></i></a>
       <a href="https://www.linkedin.com/in/atharva-bhagwat" aria-label="LinkedIn" data-hint="LinkedIn"><i data-icon="linkedin"></i></a>
@@ -28,7 +29,7 @@ title: Home
     <div id="sections">
       <nav aria-label="Portfolio">
         <a href="#research" aria-current="page">Research</a>
-        <a href="#writing">Writing</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
       </nav>
       <div class="views" role="group" aria-label="Research layout" hidden>
@@ -49,12 +50,9 @@ title: Home
         </ul>
       </noscript>
       <script type="application/json" id="studies-data">{{ journal | jsonify }}</script>
-      <div class="research-foot">
-        <a class="link" href="https://scholar.google.com/citations?user=SczV-GUAAAAJ&amp;hl=en">Google Scholar <i data-icon="external"></i></a>
-      </div>
     </section>
 
-    <section data-page="writing" aria-label="Writing" hidden>
+    <section data-page="projects" aria-label="Projects" hidden>
       {% for article in site.data.articles %}
       {% if article.featured or article.home %}
       <a class="essay" href="{{ article.url }}">
@@ -67,12 +65,6 @@ title: Home
     </section>
 
     <section data-page="about" aria-label="About Atharva" hidden>
-      <div class="about-text">
-        <div class="contact"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-          <button data-copy="{{ site.author.email }}" aria-label="Copy email address" data-hint="Copy email"><i data-icon="copy"></i></button>
-        </div>
-      </div>
-
       <div class="history">
         <h2>Education</h2>
         <div>

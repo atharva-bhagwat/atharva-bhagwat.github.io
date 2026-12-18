@@ -1,0 +1,8 @@
+# Settings for the photo on the home page.
+# To use a different photo: put the file in /images and change "portrait" below.
+portrait: /images/portrait.jpg
+portrait-alt: "Atharva Bhagwat"
+portrait-width: 176       # pixels on a wide screen (smaller screens scale it down)
+portrait-height: 220      # make this bigger than the width for a taller photo, or equal for a square
+portrait-position: "50% 20%"   # which part of the photo to keep: "50% 0%" = top, "50% 50%" = middle
+portrait-zoom: 1.25       # 1 = no zoom, bigger = closer on the face

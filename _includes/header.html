@@ -3,7 +3,7 @@
     <a class="brand" href="/" title="Home">{{ site.title }}</a>
     <nav aria-label="Primary">
       <a href="/#research">Research</a>
-      <a href="/articles/"{% if page.url contains "/articles" or page.url contains "/everything-else" or page.url contains "/projects" %} aria-current="page"{% endif %}>Writing</a>
+      <a href="/#projects"{% if page.url contains "/articles" or page.url contains "/everything-else" or page.url contains "/projects" %} aria-current="page"{% endif %}>Projects</a>
       <a href="/#about">About</a>
     </nav>
   </div>

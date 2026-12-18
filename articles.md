@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Writing
+title: Projects
 permalink: articles/
 ---
 <div class="cover-wrapper cover-wrapper-list l-page">
