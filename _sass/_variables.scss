@@ -91,3 +91,6 @@ $blue-bg: var(--blue-bg);
 
 // Hover colour for text links (burnt vermilion, readable on both themes)
 $link-hover-color: var(--spot-ink);
+
+// Text on top of $blue-bg (white on Royal Blue; dark on Light Blue in the dark theme)
+$on-blue: var(--on-blue);

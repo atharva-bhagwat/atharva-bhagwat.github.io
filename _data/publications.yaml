@@ -31,8 +31,6 @@
   type: journal
   pdf: papers/26-lung-aging.pdf
   url: https://www.nature.com/articles/s41467-026-75427-5
-  short-title: "A clock for lung aging"
-  summary: "We trained a model to estimate the biological age of lung tissue from gene expression."
   finding: "We combined single-cell profiles from 184 lung samples with spatial data from 70 samples. In older lungs, we found more T cells and signs that nearby myeloid cells may help attract and activate them. We also trained a model to estimate biological age from gene expression."
   doi: "10.1038/s41467-026-75427-5"
   code: "https://github.com/TsankovLab/sc_Aging_clock"
@@ -84,8 +82,6 @@
   type: journal
   pdf: papers/25-luad-tp53.pdf
   url: https://www.nature.com/articles/s43018-025-01053-7
-  short-title: "A spatial atlas of lung tumors"
-  summary: "Across 23 lung tumors, we linked TP53 mutations to distinct groups of neighboring cells."
   finding: "We studied lung adenocarcinomas before treatment. In tumors with TP53 mutations, we found a distinctive neighborhood of macrophages and collagen-producing fibroblasts. These cells occurred together in areas where the cancer cells showed signs of low oxygen."
   doi: "10.1038/s43018-025-01053-7"
   code: "https://github.com/TsankovLab/HTAN_Lung"
@@ -134,8 +130,6 @@
   type: journal
   pdf: papers/25-lung-rare-cells.pdf
   url: https://www.nature.com/articles/s41467-025-60441-w
-  short-title: "Rare cells in the human airway"
-  summary: "Tuft cells and ionocytes can develop from the same precursor in the airway."
   finding: "Only three of the 311,748 single-cell profiles in our atlas belonged to mature tuft cells. Many cells previously labeled as tuft cells were precursors. In culture, these precursors usually became ionocytes, but inflammatory signals could push them toward becoming tuft cells instead."
   doi: "10.1038/s41467-025-60441-w"
   code: "https://github.com/TsankovLab/LungRareCells"
@@ -179,8 +173,6 @@
   type: journal
   pdf: papers/24-meso.pdf
   url: https://aacrjournals.org/cancerdiscovery/article/14/11/2262/749213/Single-Cell-View-of-Tumor-Microenvironment
-  short-title: "Inside pleural mesothelioma"
-  summary: "Four patterns of gene activity in cancer cells were linked to poorer patient outcomes."
   finding: "We profiled cells from 13 patients across three subtypes of pleural mesothelioma. We found 54 groups of genes that cells express together. Four of these patterns in cancer cells were associated with poorer outcomes."
   doi: "10.1158/2159-8290.CD-23-0017"
   code: "https://github.com/TsankovLab/PM_scRNA_atlas"

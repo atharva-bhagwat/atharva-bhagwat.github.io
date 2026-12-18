@@ -133,7 +133,7 @@ $cover-width: 8.5px;
 }
 
 .cover-links>.pub-misc>a:hover {
-  color: #ffffff !important;
+  color: $on-blue !important;
   background-color: $blue-bg;
 }
 
@@ -214,6 +214,12 @@ $cover-width: 8.5px;
 
 .cover-wrapper-list .cover-links>.pub-misc>a {
   background-color: $near-white;
+}
+
+// Hover: the chip fills with the blue, and its text switches to the colour made for that fill.
+.cover-wrapper-list .cover-links>.pub-misc>a:hover {
+  background-color: $blue-bg;
+  color: $on-blue !important;
 }
 
 @media (max-width: $mobile) {

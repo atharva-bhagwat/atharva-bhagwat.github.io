@@ -29,9 +29,9 @@
   --blue: #003594;
   --blue-bg: #003594;
   --link-hover: #003594;
-  --orange: #003594;
-  --gold: #8a5a00;
-  --code-color: #a63a45;
+  --orange: #770538;
+  --gold: #770538;
+  --code-color: #770538;
   --intro-blue: #f3f2ef;
 
   --black-025: rgba(28, 28, 27, 0.03);
@@ -58,6 +58,17 @@
   --shadow: rgba(0, 0, 0, 0.14);
   --backdrop: rgba(16, 16, 15, 0.36);
   --underline: #bdbdb8;
+
+  // Code blocks: Pitt Medium Blue, Merlot and Royal Blue
+  --code-kw: #00205b;
+  --code-str: #770538;
+  --code-num: #003594;
+  --code-name: #003594;
+  --code-cls: #00205b;
+  --code-fn: #770538;
+  --code-cmt: var(--gray);
+
+  --on-blue: #ffffff;
 }
 
 @mixin theme-dark {
@@ -78,11 +89,11 @@
   --light-gray: #2a2a28;
 
   --blue: #66b2e3;
-  --blue-bg: #2a62c0;
+  --blue-bg: #66b2e3;
   --link-hover: #ffb81c;
   --orange: #ffb81c;
   --gold: #ffb81c;
-  --code-color: #ff8f9a;
+  --code-color: #ff5b45;
   --intro-blue: #1b1b1a;
 
   --black-025: rgba(255, 255, 255, 0.04);
@@ -107,85 +118,29 @@
   --shadow: rgba(0, 0, 0, 0.6);
   --backdrop: rgba(0, 0, 0, 0.62);
   --underline: #5e5d59;
+
+  --code-kw: #66b2e3;
+  --code-str: #ffb81c;
+  --code-num: #00ad6e;
+  --code-name: #dbeeff;
+  --code-cls: #66b2e3;
+  --code-fn: #ff5b45;
+  --code-cmt: #97968f;
+
+  --on-blue: #121211;
 }
 
-// Code blocks highlighted by Jekyll (rouge). The light colours are in _syntax.scss.
-@mixin syntax-dark {
-  .highlight {
-    background: transparent;
-    color: var(--text);
-  }
-
-  .highlight .c,
-  .highlight .cm,
-  .highlight .c1 {
-    color: #8b95a3;
-  }
-
-  .highlight .cp,
-  .highlight .cs,
-  .highlight .gh,
-  .highlight .gu,
-  .highlight .go {
-    color: #aab1bb;
-  }
-
-  .highlight .err,
-  .highlight .gr,
-  .highlight .gt,
-  .highlight .ne,
-  .highlight .nf {
-    color: #ff8f9a;
-  }
-
-  .highlight .err {
-    background-color: #3a1f24;
-  }
-
-  .highlight .gd {
-    color: #ffd7d7;
-    background-color: #4a1f24;
-  }
-
-  .highlight .gi {
-    color: #d7ffd7;
-    background-color: #1f3a24;
-  }
-
-  .highlight .gp,
-  .highlight .nn {
-    color: #b0b7c1;
-  }
-
-  .highlight .kt,
-  .highlight .nc,
-  .highlight .nt {
-    color: #8cb4ff;
-  }
-
-  .highlight .m,
-  .highlight .na,
-  .highlight .no,
-  .highlight .nv {
-    color: #4dd0c8;
-  }
-
-  .highlight .s {
-    color: #ff9fb0;
-  }
-
-  .highlight .nb {
-    color: #5cc8ff;
-  }
-
-  .highlight .ni {
-    color: #d9a3ff;
-  }
-
-  .highlight .w {
-    color: #6b7380;
-  }
-}
+// Code blocks highlighted by Jekyll (rouge): colours come from the --code-* tokens above.
+// The ":root" in front makes these win over the base colours in _syntax.scss.
+:root .highlight { background: transparent; color: var(--text); }
+:root .highlight .c, :root .highlight .c1, :root .highlight .cm, :root .highlight .cp, :root .highlight .cs { color: var(--code-cmt); font-style: italic; }
+:root .highlight .k, :root .highlight .kc, :root .highlight .kd, :root .highlight .kn, :root .highlight .kp, :root .highlight .kr, :root .highlight .ow { color: var(--code-kw); font-weight: 600; }
+:root .highlight .kt, :root .highlight .nc, :root .highlight .nn { color: var(--code-cls); font-weight: 600; }
+:root .highlight .s, :root .highlight .s1, :root .highlight .s2, :root .highlight .sb, :root .highlight .sc, :root .highlight .sd, :root .highlight .se, :root .highlight .sh, :root .highlight .si, :root .highlight .sx, :root .highlight .sr, :root .highlight .ss { color: var(--code-str); }
+:root .highlight .m, :root .highlight .mf, :root .highlight .mh, :root .highlight .mi, :root .highlight .mo, :root .highlight .il { color: var(--code-num); }
+:root .highlight .na, :root .highlight .nb, :root .highlight .no, :root .highlight .nv, :root .highlight .vc, :root .highlight .vg, :root .highlight .vi, :root .highlight .nt { color: var(--code-name); }
+:root .highlight .nf, :root .highlight .ne, :root .highlight .err { color: var(--code-fn); font-weight: 600; background: transparent; }
+:root .highlight .o, :root .highlight .p, :root .highlight .w { color: var(--text); }
 
 :root {
   @include theme-light;
@@ -195,7 +150,6 @@
 :root[data-theme="dark"] {
   @include theme-dark;
   color-scheme: dark;
-  @include syntax-dark;
 }
 
 // First visit with no saved choice (and before the script runs): follow the system.
@@ -203,13 +157,11 @@
   :root:not([data-theme]) {
     @include theme-dark;
     color-scheme: dark;
-    @include syntax-dark;
-  }
+    }
 }
 
 // Printing is always light, so text never prints pale-on-white.
 @media print {
-
   :root,
   :root[data-theme="dark"],
   :root:not([data-theme]) {
@@ -218,19 +170,13 @@
 }
 
 // The coloured social icons are brightened in dark mode so they stay visible.
-:root[data-theme="dark"] .cv-social-link-icon-wrapper i {
-  filter: brightness(1.7);
-}
+:root[data-theme="dark"] .cv-social-link-icon-wrapper i { filter: brightness(1.7); }
 
 // Small year labels next to links on the Projects and Everything else pages
-.year-tag {
-  color: $silver;
-}
+.year-tag { color: $silver; }
 
 // Photos are slightly dimmed in dark mode so they do not glare.
-:root[data-theme="dark"] img {
-  filter: brightness(0.92);
-}
+:root[data-theme="dark"] img { filter: brightness(0.92); }
 
 // -----------------------------------------------------------------------------
 // The light/dark switch (top right of every page)
@@ -271,27 +217,14 @@ button.theme-toggle svg {
   fill: currentColor;
 }
 
-button.theme-toggle .icon-sun {
-  display: none;
-}
-
-:root[data-theme="dark"] button.theme-toggle .icon-sun {
-  display: block;
-}
-
-:root[data-theme="dark"] button.theme-toggle .icon-moon {
-  display: none;
-}
+button.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] button.theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] button.theme-toggle .icon-moon { display: none; }
 
 @media screen and (max-width: $mobile) {
-  button.theme-toggle {
-    top: 0.5rem;
-    right: 0.5rem;
-  }
+  button.theme-toggle { top: 0.5rem; right: 0.5rem; }
 }
 
 @media print {
-  button.theme-toggle {
-    display: none;
-  }
+  button.theme-toggle { display: none; }
 }
