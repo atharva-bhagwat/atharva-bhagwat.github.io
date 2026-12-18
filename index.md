@@ -19,7 +19,7 @@ title: Home
       <a href="mailto:{{ site.author.email }}" data-copy="{{ site.author.email }}" aria-label="Copy email address" data-hint="Copy email"><i data-icon="mail"></i></a>
       <a href="https://scholar.google.com/citations?user=SczV-GUAAAAJ&amp;hl=en" aria-label="Google Scholar" data-hint="Google Scholar"><i data-icon="cap"></i></a>
       <a href="https://github.com/atharva-bhagwat" aria-label="GitHub" data-hint="GitHub"><i data-icon="github"></i></a>
-      <a href="https://www.linkedin.com/in/atharva-bhagwat" aria-label="LinkedIn" data-hint="LinkedIn"><i data-icon="linkedin"></i></a>
+      <a href="https://www.linkedin.com/in/atharva-bhagwat" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-hint="LinkedIn"><i data-icon="linkedin"></i></a>
       <a href="https://cmsb.pitt.edu/people/atharva-bhagwat" aria-label="CMSB profile" data-hint="CMSB profile"><i data-icon="badge"></i></a>
       <a class="cv" href="/cv.pdf" target="_blank" rel="noopener">CV <i data-icon="external"></i></a>
     </div>
