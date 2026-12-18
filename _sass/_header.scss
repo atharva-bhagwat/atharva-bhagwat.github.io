@@ -1,67 +1,80 @@
-#masthead {
-    border-bottom: 1px solid $border-color;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+// Header for every page except the home page (which has its own sidebar).
+.site-header {
+  padding-top: 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $border-color;
 }
 
-#masthead > h1 {
-    grid-column: 2 / 6;
-    font-size: 1.5rem;
-    margin-top: 0rem;
-    margin-bottom: 0rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.site-header .bar {
+  grid-column: page;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
 }
 
-#masthead > h1 > a {
-    color: $text-color;
+.site-header .brand {
+  font-size: 1.15rem;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  color: $title-color;
 }
 
-#masthead > nav {
-    grid-column: 8 / 14;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    font-size: 0.9rem;
+.site-header .brand:hover {
+  text-decoration: none;
+  color: $title-color;
 }
 
-nav > a {
-	background-color: $black-025;
-	border-radius: 5rem;
-	padding: 0.5rem 0.75rem;
-	margin: 0.25rem;
-	text-align: center;
-	grid-column: 1fr;
-	transition: all .2s ease-in-out;
-	color: $text-color;
-	font-weight: 500;
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.7rem;
+  padding-right: 3.2rem; // room for the light/dark switch
 }
 
-nav > a:hover {
-    text-decoration: none;
-	background: $black-05;
-	transform: scale(1.03);
-    color: $text-color;
+.site-header nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.2rem;
+  font-size: 0.95rem;
+  font-weight: 480;
+  letter-spacing: -0.02em;
+  color: var(--muted);
 }
 
-@media screen and (max-width:$mobile) {
+.site-header nav a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
 
-    #masthead {
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-    }
+.site-header nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 580;
+}
 
-    #masthead > h1 {
-        grid-column: page;
-        margin-top: 0.5rem;
-        margin-bottom: 0.5rem;
-    }
+.site-header nav a[aria-current]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--spot);
+}
 
-    #masthead > nav {
-        grid-column: page;
-        justify-content: flex-start;
-    }
+@media screen and (max-width: $mobile) {
+  .site-header .bar {
+    gap: 0.2rem 1rem;
+  }
 
+  .site-header nav {
+    gap: 1.3rem;
+    padding-right: 0;
+    width: 100%;
+  }
+
+  .site-header .brand {
+    padding-right: 3rem; // keep clear of the switch
+  }
 }

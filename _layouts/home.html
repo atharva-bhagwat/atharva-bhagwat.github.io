@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   {% include head.html %}
-  <body>
+  <body class="home">
     {% include theme-toggle.html %}
-    <main>
-      {{ content }}
-    </main>
-    {% include footer.html %}
+    <a href="#sections" class="skip">Skip to work</a>
+    {{ content }}
+    <dialog aria-labelledby="paper-title">
+      <div class="reader-head">
+        <span class="source"></span>
+        <button aria-label="Close study" class="close"><i data-icon="close"></i></button>
+      </div>
+      <div class="reader"></div>
+    </dialog>
+    <div class="sr" role="status"></div>
+    <script src="/assets/js/home.js" defer></script>
   </body>
 </html>

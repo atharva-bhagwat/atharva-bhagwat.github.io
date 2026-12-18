@@ -10,64 +10,78 @@
 // -----------------------------------------------------------------------------
 
 @mixin theme-light {
-  --bg: #ffffff;
-  --surface: #f4f4f4;
-  --table-row: #f6f6f6;
-  --border: #dddddd;
+  --bg: #fdfdfc;
+  --surface: #f3f2ef;
+  --table-row: #f6f6f4;
+  --border: #e7e6e3;
 
-  --text: #414141;
-  --title: #313131;
-  --near-black: #111111;
-  --dark-gray: #333333;
-  --mid-gray: #555555;
-  --gray: #636363;
-  --silver: #6f6f6f;
-  --light-silver: #aaaaaa;
-  --moon-gray: #cccccc;
-  --light-gray: #eeeeee;
+  --text: #1c1c1b;
+  --title: #1c1c1b;
+  --near-black: #121211;
+  --dark-gray: #2b2b2a;
+  --mid-gray: #515150;
+  --gray: #5a5957;
+  --silver: #706f6c;
+  --light-silver: #b5b4b0;
+  --moon-gray: #d5d5d2;
+  --light-gray: #eeedea;
 
-  --blue: #1f6bd0;
-  --blue-bg: #1f6bd0;
-  --link-hover: #00449e;
-  --orange: #c2410c;
+  --blue: #1f5fb8;
+  --blue-bg: #1f5fb8;
+  --link-hover: #b8380f;
+  --orange: #b8380f;
   --gold: #8a5a00;
   --code-color: #a63a45;
-  --intro-blue: #e4f2ff;
+  --intro-blue: #f3f2ef;
 
-  --black-025: rgba(0, 0, 0, 0.025);
-  --black-05: rgba(0, 0, 0, 0.05);
-  --black-10: rgba(0, 0, 0, 0.1);
-  --black-30: rgba(0, 0, 0, 0.3);
-  --black-60: rgba(0, 0, 0, 0.6);
+  --black-025: rgba(28, 28, 27, 0.03);
+  --black-05: rgba(28, 28, 27, 0.06);
+  --black-10: rgba(28, 28, 27, 0.1);
+  --black-30: rgba(28, 28, 27, 0.3);
+  --black-60: rgba(28, 28, 27, 0.66);
 
-  --footer-bg: #1e1e24;
-  --footer-text: #e6e6e6;
+  --footer-bg: #fdfdfc;
+  --footer-text: #515150;
+
+  // Tokens used by the home page and the redesigned header and footer
+  --ink: #1c1c1b;
+  --secondary: #515150;
+  --muted: #706f6c;
+  --rule: #e7e6e3;
+  --spot: #f45225;
+  --spot-ink: #b8380f;
+  --plate: #eeedea;
+  --icon: #393938;
+  --selection: #ffd6c8;
+  --shadow: rgba(0, 0, 0, 0.14);
+  --backdrop: rgba(16, 16, 15, 0.36);
+  --underline: #bdbdb8;
 }
 
 @mixin theme-dark {
-  --bg: #121418;
-  --surface: #1a1d23;
-  --table-row: #171a20;
-  --border: #343a46;
+  --bg: #121211;
+  --surface: #1b1b1a;
+  --table-row: #171716;
+  --border: #2d2d2b;
 
-  --text: #e4e7eb;
-  --title: #f2f4f7;
-  --near-black: #f6f7f9;
-  --dark-gray: #eceff3;
-  --mid-gray: #cfd4db;
-  --gray: #b0b7c1;
-  --silver: #9aa3af;
-  --light-silver: #5a6270;
-  --moon-gray: #3a414d;
-  --light-gray: #2a2f38;
+  --text: #ecebe8;
+  --title: #f5f4f1;
+  --near-black: #f7f6f3;
+  --dark-gray: #eceae6;
+  --mid-gray: #c4c3be;
+  --gray: #adaca7;
+  --silver: #97968f;
+  --light-silver: #5e5d59;
+  --moon-gray: #3a3a37;
+  --light-gray: #2a2a28;
 
-  --blue: #7cb3ff;
-  --blue-bg: #2a68cc;
-  --link-hover: #a9cdff;
-  --orange: #ff9d5c;
+  --blue: #8fb8ff;
+  --blue-bg: #2a62c0;
+  --link-hover: #ff8d6a;
+  --orange: #ff9d78;
   --gold: #f2c14e;
   --code-color: #ff8f9a;
-  --intro-blue: #16283f;
+  --intro-blue: #1b1b1a;
 
   --black-025: rgba(255, 255, 255, 0.04);
   --black-05: rgba(255, 255, 255, 0.07);
@@ -75,8 +89,21 @@
   --black-30: rgba(255, 255, 255, 0.25);
   --black-60: rgba(255, 255, 255, 0.72);
 
-  --footer-bg: #0a0c0f;
-  --footer-text: #d6dae0;
+  --footer-bg: #121211;
+  --footer-text: #c4c3be;
+
+  --ink: #ecebe8;
+  --secondary: #c4c3be;
+  --muted: #97968f;
+  --rule: #2d2d2b;
+  --spot: #ff6a3d;
+  --spot-ink: #ff8d6a;
+  --plate: #1d1d1b;
+  --icon: #d6d5d0;
+  --selection: #5a2a1a;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --backdrop: rgba(0, 0, 0, 0.62);
+  --underline: #5e5d59;
 }
 
 // Code blocks highlighted by Jekyll (rouge). The light colours are in _syntax.scss.
@@ -178,11 +205,7 @@ button.theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] button.theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] button.theme-toggle .icon-moon { display: none; }
 
-// Keep the navigation pills clear of the switch on pages that have a header.
-#masthead > nav { margin-right: 3rem; }
-
 @media screen and (max-width: $mobile) {
-  #masthead > nav { margin-right: 0; }
   button.theme-toggle { top: 0.5rem; right: 0.5rem; }
 }
 

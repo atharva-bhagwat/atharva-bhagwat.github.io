@@ -1,0 +1,59 @@
+// Site-wide typography and small refinements (the "modern" look).
+// Font: Geist (SIL Open Font License; see assets/fonts/geist-LICENSE.txt).
+@font-face {
+  font-family: Geist;
+  src: url("/assets/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html {
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.014em;
+  scrollbar-gutter: stable;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.23;
+}
+
+.page-title {
+  font-size: clamp(28px, 2.6vw, 34px);
+  letter-spacing: -0.055em;
+  margin-top: 2.2rem;
+  margin-bottom: 1.4rem;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--spot);
+  outline-offset: 3px;
+}
+
+// Links in running text: quiet underline that turns vermilion on hover.
+main p a,
+main li a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 0.18em;
+}
+
+main p a:hover,
+main li a:hover {
+  text-decoration-color: var(--spot);
+  color: $link-hover-color;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}

@@ -1,10 +1,10 @@
-<header id="masthead">
-	<h1>
-  		<a href="{{ site.baseurl }}/" title="Home">{{ site.title }}</a>
-	</h1>
-	<nav>
-		<a href="{{ site.baseurl }}/"><div><i class="fa fa-home icon icon-right-space"></i>Home</div></a>
-		<a href="{{ site.url }}/articles"><div><i class="fa fa-newspaper icon icon-right-space"></i>Articles</div></a>
-		<a href="{{ site.url }}/everything-else"><div><i class="fa fa-ellipsis-h icon icon-right-space"></i>Everything else</div></a>
-	</nav>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" title="Home">{{ site.title }}</a>
+    <nav aria-label="Primary">
+      <a href="/#research">Research</a>
+      <a href="/articles/"{% if page.url contains "/articles" or page.url contains "/everything-else" or page.url contains "/projects" %} aria-current="page"{% endif %}>Writing</a>
+      <a href="/#about">About</a>
+    </nav>
+  </div>
 </header>
