@@ -55,7 +55,6 @@
   --icon: #393938;
   --selection: #dbeeff;
   --focus: #003594;
-  --gold-tint: rgba(255, 184, 28, 0.42);
   --shadow: rgba(0, 0, 0, 0.14);
   --backdrop: rgba(16, 16, 15, 0.36);
   --underline: #bdbdb8;
@@ -105,7 +104,6 @@
   --icon: #d6d5d0;
   --selection: rgba(255, 184, 28, 0.38);
   --focus: #ffb81c;
-  --gold-tint: rgba(255, 184, 28, 0.3);
   --shadow: rgba(0, 0, 0, 0.6);
   --backdrop: rgba(0, 0, 0, 0.62);
   --underline: #5e5d59;
@@ -113,20 +111,80 @@
 
 // Code blocks highlighted by Jekyll (rouge). The light colours are in _syntax.scss.
 @mixin syntax-dark {
-  .highlight { background: transparent; color: var(--text); }
-  .highlight .c, .highlight .cm, .highlight .c1 { color: #8b95a3; }
-  .highlight .cp, .highlight .cs, .highlight .gh, .highlight .gu, .highlight .go { color: #aab1bb; }
-  .highlight .err, .highlight .gr, .highlight .gt, .highlight .ne, .highlight .nf { color: #ff8f9a; }
-  .highlight .err { background-color: #3a1f24; }
-  .highlight .gd { color: #ffd7d7; background-color: #4a1f24; }
-  .highlight .gi { color: #d7ffd7; background-color: #1f3a24; }
-  .highlight .gp, .highlight .nn { color: #b0b7c1; }
-  .highlight .kt, .highlight .nc, .highlight .nt { color: #8cb4ff; }
-  .highlight .m, .highlight .na, .highlight .no, .highlight .nv { color: #4dd0c8; }
-  .highlight .s { color: #ff9fb0; }
-  .highlight .nb { color: #5cc8ff; }
-  .highlight .ni { color: #d9a3ff; }
-  .highlight .w { color: #6b7380; }
+  .highlight {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .highlight .c,
+  .highlight .cm,
+  .highlight .c1 {
+    color: #8b95a3;
+  }
+
+  .highlight .cp,
+  .highlight .cs,
+  .highlight .gh,
+  .highlight .gu,
+  .highlight .go {
+    color: #aab1bb;
+  }
+
+  .highlight .err,
+  .highlight .gr,
+  .highlight .gt,
+  .highlight .ne,
+  .highlight .nf {
+    color: #ff8f9a;
+  }
+
+  .highlight .err {
+    background-color: #3a1f24;
+  }
+
+  .highlight .gd {
+    color: #ffd7d7;
+    background-color: #4a1f24;
+  }
+
+  .highlight .gi {
+    color: #d7ffd7;
+    background-color: #1f3a24;
+  }
+
+  .highlight .gp,
+  .highlight .nn {
+    color: #b0b7c1;
+  }
+
+  .highlight .kt,
+  .highlight .nc,
+  .highlight .nt {
+    color: #8cb4ff;
+  }
+
+  .highlight .m,
+  .highlight .na,
+  .highlight .no,
+  .highlight .nv {
+    color: #4dd0c8;
+  }
+
+  .highlight .s {
+    color: #ff9fb0;
+  }
+
+  .highlight .nb {
+    color: #5cc8ff;
+  }
+
+  .highlight .ni {
+    color: #d9a3ff;
+  }
+
+  .highlight .w {
+    color: #6b7380;
+  }
 }
 
 :root {
@@ -151,6 +209,7 @@
 
 // Printing is always light, so text never prints pale-on-white.
 @media print {
+
   :root,
   :root[data-theme="dark"],
   :root:not([data-theme]) {
@@ -159,13 +218,19 @@
 }
 
 // The coloured social icons are brightened in dark mode so they stay visible.
-:root[data-theme="dark"] .cv-social-link-icon-wrapper i { filter: brightness(1.7); }
+:root[data-theme="dark"] .cv-social-link-icon-wrapper i {
+  filter: brightness(1.7);
+}
 
 // Small year labels next to links on the Projects and Everything else pages
-.year-tag { color: $silver; }
+.year-tag {
+  color: $silver;
+}
 
 // Photos are slightly dimmed in dark mode so they do not glare.
-:root[data-theme="dark"] img { filter: brightness(0.92); }
+:root[data-theme="dark"] img {
+  filter: brightness(0.92);
+}
 
 // -----------------------------------------------------------------------------
 // The light/dark switch (top right of every page)
@@ -206,14 +271,27 @@ button.theme-toggle svg {
   fill: currentColor;
 }
 
-button.theme-toggle .icon-sun { display: none; }
-:root[data-theme="dark"] button.theme-toggle .icon-sun { display: block; }
-:root[data-theme="dark"] button.theme-toggle .icon-moon { display: none; }
+button.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] button.theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] button.theme-toggle .icon-moon {
+  display: none;
+}
 
 @media screen and (max-width: $mobile) {
-  button.theme-toggle { top: 0.5rem; right: 0.5rem; }
+  button.theme-toggle {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
 }
 
 @media print {
-  button.theme-toggle { display: none; }
+  button.theme-toggle {
+    display: none;
+  }
 }
