@@ -31,7 +31,7 @@
   type: journal
   pdf: papers/26-lung-aging.pdf
   url: https://www.nature.com/articles/s41467-026-75427-5
-  finding: "We combined single-cell profiles from 184 lung samples with spatial data from 70 samples. In older lungs, we found more T cells and signs that nearby myeloid cells may help attract and activate them. We also trained a model to estimate biological age from gene expression."
+  finding: "We combined single-cell data from 184 lung samples with spatial data from 70 samples. In older lungs, alveolar cells and macrophages decline, while T, NK, and stromal cells increase. Signs of senescence rise, and alveolar regeneration, proliferation, and WNT signaling weaken. Older myeloid cells show reduced mitochondrial activity and more interferon signaling, with chemokines (CXCL9/10/11) that help attract and activate T cells. We also trained a model to estimate biological age from gene expression, and it outperformed one built on bulk RNA data."
   doi: "10.1038/s41467-026-75427-5"
   code: "https://github.com/TsankovLab/sc_Aging_clock"
 
@@ -82,7 +82,7 @@
   type: journal
   pdf: papers/25-luad-tp53.pdf
   url: https://www.nature.com/articles/s43018-025-01053-7
-  finding: "We studied lung adenocarcinomas before treatment. In tumors with TP53 mutations, we found a distinctive neighborhood of macrophages and collagen-producing fibroblasts. These cells occurred together in areas where the cancer cells showed signs of low oxygen."
+  finding: "We combined single-cell, spatial, and genomic data from 23 lung tumors to compare tumors with and without TP53 mutations. Mutant tumors lose their alveolar cell identity, become more proliferative and plastic, and have fewer blood vessel cells and more hypoxia. They also form a niche of SPP1+ macrophages and collagen-producing fibroblasts. T cells in these tumors show more exhaustion and stronger checkpoint interactions (PD-1/PD-L1, TIGIT/PVR), consistent with a better response to checkpoint therapy in patient data."
   doi: "10.1038/s43018-025-01053-7"
   code: "https://github.com/TsankovLab/HTAN_Lung"
 
@@ -130,7 +130,7 @@
   type: journal
   pdf: papers/25-lung-rare-cells.pdf
   url: https://www.nature.com/articles/s41467-025-60441-w
-  finding: "Only three of the 311,748 single-cell profiles in our atlas belonged to mature tuft cells. Many cells previously labeled as tuft cells were precursors. In culture, these precursors usually became ionocytes, but inflammatory signals could push them toward becoming tuft cells instead."
+  finding: "We built a lung atlas of about 312,000 cells and found that mature tuft cells are extremely rare. The cells previously called "tuft-like" are actually proliferating progenitors that normally become ionocytes, which we named tuft-ionocyte progenitor (TIP) cells. Ionocytes are present in both small and large airways. In lab cultures, Type 2 and Type 17 cytokines (IL-13, IL-4, IL-17A) redirect TIP cells toward tuft cells and away from ionocytes. Mature tuft cells were also found in asthmatic airways."
   doi: "10.1038/s41467-025-60441-w"
   code: "https://github.com/TsankovLab/LungRareCells"
 
@@ -173,7 +173,7 @@
   type: journal
   pdf: papers/24-meso.pdf
   url: https://aacrjournals.org/cancerdiscovery/article/14/11/2262/749213/Single-Cell-View-of-Tumor-Microenvironment
-  finding: "We profiled cells from 13 patients across three subtypes of pleural mesothelioma. We found 54 groups of genes that cells express together. Four of these patterns in cancer cells were associated with poorer outcomes."
+  finding: "We profiled about 140,000 cells from tumors and blood of 13 patients with pleural mesothelioma. Tumors fall along a spectrum from epithelioid to sarcomatoid rather than into distinct types. The sarcomatoid end has more proliferative cancer programs tied to poor survival, a new fetal-like blood vessel cell population, and more exhausted and regulatory T cells. Epithelioid tumors have more NK cells, and blocking the NKG2A checkpoint boosted NK cell activity against mesothelioma cells in lab experiments."
   doi: "10.1158/2159-8290.CD-23-0017"
   code: "https://github.com/TsankovLab/PM_scRNA_atlas"
 
