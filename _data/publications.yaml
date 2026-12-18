@@ -130,7 +130,7 @@
   type: journal
   pdf: papers/25-lung-rare-cells.pdf
   url: https://www.nature.com/articles/s41467-025-60441-w
-  finding: "We built a lung atlas of about 312,000 cells and found that mature tuft cells are extremely rare. The cells previously called "tuft-like" are actually proliferating progenitors that normally become ionocytes, which we named tuft-ionocyte progenitor (TIP) cells. Ionocytes are present in both small and large airways. In lab cultures, Type 2 and Type 17 cytokines (IL-13, IL-4, IL-17A) redirect TIP cells toward tuft cells and away from ionocytes. Mature tuft cells were also found in asthmatic airways."
+  finding: "We built a lung atlas of about 312,000 cells and found that mature tuft cells are extremely rare. The cells previously called \"tuft-like\" are actually proliferating progenitors that normally become ionocytes, which we named tuft-ionocyte progenitor (TIP) cells. Ionocytes are present in both small and large airways. In lab cultures, Type 2 and Type 17 cytokines (IL-13, IL-4, IL-17A) redirect TIP cells toward tuft cells and away from ionocytes. Mature tuft cells were also found in asthmatic airways."
   doi: "10.1038/s41467-025-60441-w"
   code: "https://github.com/TsankovLab/LungRareCells"
 
